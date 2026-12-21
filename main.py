@@ -1,4 +1,5 @@
 # code-talk-back-v2: print the line and write it to entry and output
+# Keep entry.txt and output.txt in sync with the printed line.
 from pathlib import Path
 s = "Please stop force-pushing my childhood away every time you don't like how you raised me."
 print(s); ok = False
