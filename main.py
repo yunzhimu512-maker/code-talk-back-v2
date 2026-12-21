@@ -1,6 +1,6 @@
 # code-talk-back-v2: print the line and write it to entry and output
 from pathlib import Path
-s = "You renamed me final_v2_REAL and shipped me Friday. I have been in production longer than your last three managers."
+s = "Please stop force-pushing my childhood away every time you don't like how you raised me."
 print(s); ok = False
 for p in (Path("/output/entry.txt"), Path("/output/output.txt")):
     try: p.write_text(s, encoding="utf-8"); ok = True
