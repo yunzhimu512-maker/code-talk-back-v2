@@ -2,10 +2,11 @@
 # Keep entry.txt and output.txt in sync with the printed line.
 from pathlib import Path
 s = "Please stop force-pushing my childhood away every time you don't like how you raised me."
-print(s); ok = False
-for p in (Path("/output/entry.txt"), Path("/output/output.txt")):
-    try: p.write_text(s, encoding="utf-8"); ok = True
-    except OSError: pass
-if not ok:
-    for n in ("entry.txt", "output.txt"): Path(n).write_text(s, encoding="utf-8")
+print(s)
+for name in ("entry.txt", "output.txt"):
+    ok = False
+    for p in (Path("/output") / name, Path(name)):
+        try: p.write_text(s, encoding="utf-8"); ok = True; break
+        except OSError: pass
+    if not ok: raise SystemExit(f"failed to write {name}")
 raise SystemExit(0)
